@@ -1,0 +1,399 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "id": "24eaae1c-809a-4499-a183-4e368718547d",
+   "metadata": {},
+   "source": [
+    "Ejercicio 1\n",
+    "\n",
+    "Escribe un programa que solicite un \"número de la suerte\". El programa debe imprimir un mensaje si el número ingresado no es un número entero (integer)."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 2,
+   "id": "64b1caed-802d-4d8c-9d60-744260e91432",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdin",
+     "output_type": "stream",
+     "text": [
+      "Ingrese su numero de la suerte:  5.3\n"
+     ]
+    },
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Valor inválido\n"
+     ]
+    }
+   ],
+   "source": [
+    "numero_suerte = input(\"Ingrese su numero de la suerte: \")\n",
+    "\n",
+    "print(\"Valor válido\" if numero_suerte.isdigit() else \"Valor inválido\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "4e4755c3-dbb3-4db8-8539-493e3fbd3a1c",
+   "metadata": {},
+   "source": [
+    "Ejercicio 2\n",
+    "\n",
+    "Reescribe el ejercicio anterior para que, adicionalmente, imprima cuántos dígitos tiene el número (siempre que el número sea un entero)."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 7,
+   "id": "8a950d97-6e8f-4ff8-a1b3-08621b35af77",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdin",
+     "output_type": "stream",
+     "text": [
+      "Ingrese su numero de la suerte:  5.3\n"
+     ]
+    },
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Valor inválido\n"
+     ]
+    }
+   ],
+   "source": [
+    "numero_suerte = input(\"Ingrese su numero de la suerte: \")\n",
+    "\n",
+    "if numero_suerte.isdigit():\n",
+    "    print(\"Valor válido\", len(numero_suerte))\n",
+    "else: \n",
+    "    print(\"Valor inválido\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "01504ad9-8aaf-4b44-b600-c7a9ae19dc63",
+   "metadata": {},
+   "source": [
+    "Ejercicio 3\n",
+    "\n",
+    "Escribe un programa que solicite dos veces un número entero.\n",
+    "El programa debe imprimir el mayor de los dos números. Si los números son iguales, el programa debe indicarlo."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 11,
+   "id": "eeddc422-d7bf-4b12-b41d-d7712d4abaad",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdin",
+     "output_type": "stream",
+     "text": [
+      "Ingrese el primer numero:  9\n",
+      "Ingrese el segundo numero:  10\n"
+     ]
+    },
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "10\n"
+     ]
+    }
+   ],
+   "source": [
+    "num_a = int(input(\"Ingrese el primer numero: \"))\n",
+    "num_b = int(input(\"Ingrese el segundo numero: \"))\n",
+    "\n",
+    "if num_a == num_b:\n",
+    "    print(\"Los numeros son iguales\")\n",
+    "else:\n",
+    "    print(max(num_a,num_b))"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "96cff06e-a74e-44b3-8d0b-fae129c54091",
+   "metadata": {},
+   "source": [
+    "Ejercicio 4\n",
+    "\n",
+    "Escribe un programa que solicite dos veces un número entero.\n",
+    "El programa debe mostrar la suma de todos los enteros dentro del rango de esos dos números, incluyéndolos.\n",
+    "Ejemplo: Si el usuario ingresa 10 y 15, la suma sería 75.\n",
+    "$10 + 11 + 12 + 13 + 14 + 15 = 75$"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 20,
+   "id": "6197ec19-7546-4632-b474-c753792f4a77",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdin",
+     "output_type": "stream",
+     "text": [
+      "Ingrese el primer numero:  1\n",
+      "Ingrese el segundo numero:  10\n"
+     ]
+    },
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "55\n"
+     ]
+    }
+   ],
+   "source": [
+    "num_a = int(input(\"Ingrese el primer numero: \"))\n",
+    "num_b = int(input(\"Ingrese el segundo numero: \"))\n",
+    "\n",
+    "num_max = max(num_a,num_b)\n",
+    "num_min = min(num_a,num_b)\n",
+    "\n",
+    "suma = 0\n",
+    "\n",
+    "for i in range(num_min,num_max+1):\n",
+    "    suma = suma + i\n",
+    "\n",
+    "print(suma)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "79cfd806-370d-4947-bb7b-885c68081970",
+   "metadata": {},
+   "source": [
+    "Ejercicio 5\n",
+    "\n",
+    "Pide al usuario que ingrese varios números en una sola línea de entrada.\n",
+    "Divide (split) los números en una lista.\n",
+    "Escribe un bucle (loop) que examine cada elemento de la lista y muestre solo aquellos que sean mayores a cero."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 21,
+   "id": "63d93178-d362-458b-ba00-8e54380312cd",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdin",
+     "output_type": "stream",
+     "text": [
+      "Ingrese los numeros:  10 15 63 -2\n"
+     ]
+    },
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "10\n",
+      "15\n",
+      "63\n"
+     ]
+    }
+   ],
+   "source": [
+    "numeros = input(\"Ingrese los numeros: \").split()\n",
+    "\n",
+    "for i in numeros:\n",
+    "    num = int(i)\n",
+    "    if num > 0 :\n",
+    "        print(i)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "cd2c7f7c-932a-40c0-97a6-ac8cc5931415",
+   "metadata": {},
+   "source": [
+    "Ejercicio 6\n",
+    "\n",
+    "Pide al usuario que ingrese tres números que representen: un límite inferior, un límite superior y un valor de paso (step).\n",
+    "El programa debe usar un objeto range para iterar e imprimir los números desde el límite bajo hasta el alto (inclusive), tomando en cuenta el paso."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 24,
+   "id": "0144a120-0a34-49bb-8928-4b3950a5e862",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdin",
+     "output_type": "stream",
+     "text": [
+      "Ingrese el limite inferior:  10\n",
+      "Ingrese el limite superior:  20\n",
+      "Ingrese el paso:  2\n"
+     ]
+    },
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "10\n",
+      "12\n",
+      "14\n",
+      "16\n",
+      "18\n",
+      "20\n"
+     ]
+    }
+   ],
+   "source": [
+    "lim_inf = int(input(\"Ingrese el limite inferior: \"))\n",
+    "lim_sup = int(input(\"Ingrese el limite superior: \"))\n",
+    "paso = int(input(\"Ingrese el paso: \"))\n",
+    "           \n",
+    "for i in range(lim_inf, lim_sup+1, paso):\n",
+    "    print(i)\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "48966512-18d6-4a55-a9a4-937f8b6764fc",
+   "metadata": {},
+   "source": [
+    "Ejercicio 7\n",
+    "\n",
+    "Usa un range para iterar e imprimir cada número del 0 al 49 para producir el siguiente resultado.\n",
+    "Cada número debe imprimirse individualmente en lugar de concatenarlos como una sola cadena de texto (string).\n",
+    "(Pista: Recuerda lo que aprendiste sobre el parámetro end en la función print())."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 25,
+   "id": "f9e2e78b-3039-4edd-97ba-2342a91923ef",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "0\n",
+      "1\n",
+      "2\n",
+      "3\n",
+      "4\n",
+      "5\n",
+      "6\n",
+      "7\n",
+      "8\n",
+      "9\n",
+      "10\n",
+      "11\n",
+      "12\n",
+      "13\n",
+      "14\n",
+      "15\n",
+      "16\n",
+      "17\n",
+      "18\n",
+      "19\n",
+      "20\n",
+      "21\n",
+      "22\n",
+      "23\n",
+      "24\n",
+      "25\n",
+      "26\n",
+      "27\n",
+      "28\n",
+      "29\n",
+      "30\n",
+      "31\n",
+      "32\n",
+      "33\n",
+      "34\n",
+      "35\n",
+      "36\n",
+      "37\n",
+      "38\n",
+      "39\n",
+      "40\n",
+      "41\n",
+      "42\n",
+      "43\n",
+      "44\n",
+      "45\n",
+      "46\n",
+      "47\n",
+      "48\n"
+     ]
+    }
+   ],
+   "source": [
+    "for i in range(0,49):\n",
+    "    print(i)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "2d9edd98-6518-46a5-86de-0f8c717f5e3b",
+   "metadata": {},
+   "source": [
+    "Ejercicio 8\n",
+    "\n",
+    "Reescribe el Ejercicio 4 de tal manera que el programa tenga en cuenta el caso en el que el primer número ingresado sea mayor que el segundo.\n",
+    "Ejemplo: Si el usuario ingresa 10 y 15, la suma es 75.\n",
+    "Si el usuario ingresa 15 y 10, la suma debe seguir siendo 75."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "de0ab0ad-bd00-42bd-9658-36f4d6c1ccb2",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "num_a = int(input(\"Ingrese el primer numero: \"))\n",
+    "num_b = int(input(\"Ingrese el segundo numero: \"))\n",
+    "\n",
+    "num_max = max(num_a,num_b)\n",
+    "num_min = min(num_a,num_b)\n",
+    "\n",
+    "suma = 0\n",
+    "\n",
+    "for i in range(num_min,num_max+1):\n",
+    "    suma = suma + i\n",
+    "\n",
+    "print(suma)"
+   ]
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python (Clase Datos)",
+   "language": "python",
+   "name": "clase_datos"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.13.6"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
